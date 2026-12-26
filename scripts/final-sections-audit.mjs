@@ -140,12 +140,7 @@ try {
       await page.keyboard.press('Tab')
     }
   })
-  await check('Six services retain form preselection and back-to-top retains prototype', async () => {
-    for (const trigger of await page.locator('footer .pjp-site-footer__link[type="button"]').all()) {
-      await trigger.click()
-      assert.equal(await page.locator('#inquiry-service').inputValue(), await trigger.innerText())
-      await page.keyboard.press('Escape')
-    }
+  await check('Back-to-top retains prototype', async () => {
     await page.locator('.pjp-site-footer__top').click()
     assert.equal(await page.evaluate(() => scrollY), 0)
     assert.equal(new URL(page.url()).pathname, prototype)

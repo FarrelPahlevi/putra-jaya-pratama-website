@@ -1,15 +1,14 @@
 import React, { useEffect, useRef } from 'react'
 import { ArrowUp } from 'lucide-react'
-import { NAV_LINKS, SERVICES_LIST } from './data/mockData'
+import { NAV_LINKS } from './data/mockData'
 import { CONTACT, getWhatsAppUrl } from './config/contact'
 import './site-footer.css'
 
 type Props = {
-  onOpenInquiry: (serviceName?: string) => void
   galleryPage?: boolean
 }
 
-export const SiteFooter: React.FC<Props> = ({ onOpenInquiry, galleryPage = false }) => {
+export const SiteFooter: React.FC<Props> = ({ galleryPage = false }) => {
   const footerRef = useRef<HTMLElement>(null)
   useEffect(() => {
     const footer = footerRef.current
@@ -52,24 +51,7 @@ export const SiteFooter: React.FC<Props> = ({ onOpenInquiry, galleryPage = false
             <p>Kami melayani pengaspalan, perkerasan, dan pekerjaan konstruksi jalan.</p>
           </div>
 
-          <nav className="pjp-site-footer__column" aria-label="Navigasi footer">
-            <h3>Navigasi</h3>
-            {NAV_LINKS.map(link => (
-              <a className="pjp-site-footer__link" href={hrefFor(link.href)} key={link.href}
-                onClick={event => navigateSection(event, link.href)}>{link.label}</a>
-            ))}
-          </nav>
-
-          <div className="pjp-site-footer__column">
-            <h3>Layanan utama</h3>
-            {SERVICES_LIST.map(service => (
-              <button className="pjp-site-footer__link" type="button" key={service.id} aria-haspopup="dialog"
-                onClick={() => onOpenInquiry(service.title)}>{service.title}</button>
-            ))}
-          </div>
-
-          <div className="pjp-site-footer__column pjp-site-footer__contact">
-            <h3>Hubungi PJP</h3>
+          <div className="pjp-site-footer__contact">
             <span className="pjp-site-footer__contact-label">WhatsApp</span>
             <a className="pjp-site-footer__number" href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
               {CONTACT.whatsappDisplay}
@@ -88,6 +70,12 @@ export const SiteFooter: React.FC<Props> = ({ onOpenInquiry, galleryPage = false
         </div>
 
         <div className="pjp-site-footer__bottom">
+          <nav className="pjp-site-footer__nav" aria-label="Navigasi footer">
+            {NAV_LINKS.map(link => (
+              <a className="pjp-site-footer__link" href={hrefFor(link.href)} key={link.href}
+                onClick={event => navigateSection(event, link.href)}>{link.label}</a>
+            ))}
+          </nav>
           <span>© {new Date().getFullYear()} Putra Jaya Pratama</span>
           <a className="pjp-site-footer__top" href={galleryPage ? '#main' : '#beranda'} onClick={backToTop}
             aria-label="Kembali ke atas halaman">

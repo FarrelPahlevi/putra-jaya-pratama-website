@@ -140,7 +140,7 @@ export const MinimalIndustrial: React.FC<Props> = ({ onOpenInquiry }) => {
         </section>
       </main>
 
-      <SiteFooter onOpenInquiry={onOpenInquiry} />
+      <SiteFooter />
     </div>
   )
 }

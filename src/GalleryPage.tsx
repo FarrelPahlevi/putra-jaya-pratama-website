@@ -131,7 +131,7 @@ export const GalleryPage: React.FC<Props> = ({ onOpenInquiry }) => {
           </div>
         </section>
       </main>
-      <SiteFooter onOpenInquiry={onOpenInquiry} galleryPage />
+      <SiteFooter galleryPage />
 
       <dialog className="project-lightbox" aria-label="Foto pekerjaan" {...dialogProps}>
         {activePhoto && activeIndex !== null && (

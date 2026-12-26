@@ -143,7 +143,7 @@ export function FinalSectionsPrototype() {
           <noscript><p className="fp-wrap">Anda dapat langsung menghubungi <a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer">WhatsApp PJP: {CONTACT.whatsappDisplay}</a>.</p></noscript>
         </section>
       </main>
-      <SiteFooter onOpenInquiry={openInquiry} galleryPage />
+      <SiteFooter galleryPage />
     </div>
     <InquiryModal isOpen={inquiry} defaultService={service} onClose={() => setInquiry(false)} />
     <FloatingWhatsApp isInquiryOpen={inquiry} />

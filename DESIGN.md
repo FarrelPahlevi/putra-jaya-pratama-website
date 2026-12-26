@@ -138,7 +138,7 @@ The main container is centered, with a maximum width of 1270px. Shared `--mi-gut
 | Process | Four columns with dividing rules | Two columns up to 950px; one column up to 650px |
 | Gallery grid | Three columns of 4:3 cells, 13px gap; tall photographs span two rows | Two columns up to 900px; 8px gaps up to 620px |
 | Gallery filters | Wrapping group with result count beside it | Stack with the count up to 620px; filters reflow without horizontal scrolling |
-| Footer | Three columns with a wider identity block | Two link columns up to 650px; identity spans both |
+| Footer | Identity and contact side by side; one row for navigation, copyright and back to top | Navigation takes its own row up to 1023px; identity and contact stack up to 700px |
 
 The homepage hero centers its content; the gallery hero aligns its content to the container's left edge. Headings, images, dividers, and full-width tonal panels provide grouping. At widths up to 470px, homepage hero actions stack and cap at 320px. Anchor scrolling uses the shared header height plus 24px; section navigation moves keyboard focus to the destination.
 

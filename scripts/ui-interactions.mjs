@@ -95,7 +95,6 @@ try {
       for (const trigger of [
         page.locator('.minimal-hero__buttons button'),
         page.locator('#kontak button'),
-        page.locator('footer button[aria-haspopup="dialog"]').first(),
       ]) {
         await trigger.click()
         await page.getByRole('button', { name: 'Batal', exact: true }).click()
@@ -188,8 +187,8 @@ try {
       assert.deepEqual(result.violations.map(item => item.id), [])
       await page.getByRole('button', { name: 'Tutup foto' }).click()
     })
-    await check('gallery consultation and footer consultation work', async () => {
-      for (const trigger of [page.locator('.project-bottom-cta button'), page.locator('footer button[aria-haspopup="dialog"]').first()]) {
+    await check('gallery consultation works', async () => {
+      for (const trigger of [page.locator('.project-bottom-cta button')]) {
         await trigger.click()
         await page.keyboard.press('Escape')
       }

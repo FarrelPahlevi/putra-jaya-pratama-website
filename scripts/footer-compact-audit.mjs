@@ -13,7 +13,6 @@ await fs.mkdir(output, { recursive: true })
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
 const report = { baseURL, engine: browser.version(), views: [], checks: [], errors: [] }
 const instagramURL = 'https://www.instagram.com/jasa_aspalhotmix_official/'
-const services = ['Pengaspalan hotmix', 'Paving block', 'Cut and fill', 'Cor beton', 'Saluran U-Ditch', 'Resapan air']
 async function check(name, action) {
   try { await action(); report.checks.push({ name, pass: true }) }
   catch (error) { report.checks.push({ name, pass: false, error: error.message }); console.error(name, error.message) }
@@ -34,8 +33,8 @@ try {
       await page.waitForTimeout(100)
       const metrics = await footer.evaluate(el => {
         const rect = el.getBoundingClientRect()
-        const grid = getComputedStyle(el.querySelector('.pjp-site-footer__information'))
-        return { height: rect.height, columns: grid.gridTemplateColumns.split(' ').length,
+        const [identity, contact] = [...el.querySelector('.pjp-site-footer__information').children].map(child => child.getBoundingClientRect())
+        return { height: rect.height, columns: contact.left > identity.right ? 2 : 1,
           overflow: document.documentElement.scrollWidth > innerWidth,
           controls: [...el.querySelectorAll('a,button')].map(control => {
             const box = control.getBoundingClientRect()
@@ -53,10 +52,10 @@ try {
 
       await check(`${label}: compact responsive layout and touch targets`, async () => {
         assert.equal(metrics.overflow, false)
-        assert.equal(metrics.columns, width >= 1024 ? 4 : 2)
+        assert.equal(metrics.columns, width > 700 ? 2 : 1)
         assert(metrics.controls.every(control => control.height >= 44 && control.width >= 44))
         assert(metrics.controls.every(control => control.left >= 0 && control.right <= width))
-        assert.equal(await footer.locator('.pjp-site-footer__information > *').count(), 4)
+        assert.equal(await footer.locator('.pjp-site-footer__information > *').count(), 2)
         assert.equal(await footer.locator('.pjp-site-footer__invitation,.pjp-site-footer__signature,[data-motion]').count(), 0)
       })
       await check(`${label}: footer accessibility including contrast`, async () => {
@@ -96,21 +95,7 @@ try {
         }
         assert.equal(await footer.locator('.pjp-site-footer__instagram').innerText(), '@jasa_aspalhotmix_official')
       })
-      await check(`${label}: six services open preselected inquiry and return focus`, async () => {
-        const dialog = page.locator('.inquiry-dialog')
-        for (const service of services) {
-          const trigger = footer.getByRole('button', { name: service, exact: true })
-          await trigger.click()
-          await dialog.waitFor({ state: 'visible' })
-          assert.equal(await page.locator('#inquiry-service').inputValue(), service)
-          await page.locator('.pjp-floating-contact').waitFor({ state: 'hidden' })
-          await page.keyboard.press('Escape')
-          await dialog.waitFor({ state: 'hidden' })
-          assert(await trigger.evaluate(el => el === document.activeElement))
-        }
-        assert.equal(await footer.getByText('Isi kebutuhan proyek', { exact: true }).count(), 0)
-      })
-      await check(`${label}: sequential keyboard focus and inquiry activation`, async () => {
+      await check(`${label}: sequential keyboard focus`, async () => {
         const controls = footer.locator('a,button')
         await controls.first().focus()
         for (let i = 0; i < await controls.count(); i++) {
@@ -120,12 +105,6 @@ try {
           assert(parseFloat(ring.width) >= 2)
           await page.keyboard.press('Tab')
         }
-        await footer.getByRole('button', { name: services[0], exact: true }).focus()
-        await page.keyboard.press('Enter')
-        const dialog = page.locator('.inquiry-dialog')
-        await dialog.waitFor({ state: 'visible' })
-        await page.keyboard.press('Escape')
-        await dialog.waitFor({ state: 'hidden' })
       })
       await check(`${label}: back-to-top keeps route and moves focus`, async () => {
         await footer.getByRole('link', { name: 'Kembali ke atas halaman' }).click()
