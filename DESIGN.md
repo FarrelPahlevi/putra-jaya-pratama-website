@@ -198,7 +198,7 @@ The homepage header starts with a dark transparent gradient over photography and
 
 ### Section headings and rules
 
-A compact uppercase kicker precedes a condensed headline, followed by a restrained description. Centered homepage headings and split gallery headings share the type relationship. Number labels, short horizontal accent lines, and thin neutral rules recur as lightweight orientation cues.
+The homepage hero opens directly with its headline; the filled button opens the consultation form and the outlined one leads to the services. Elsewhere a compact uppercase kicker may precede a condensed headline, followed by a restrained description. Centered homepage headings and split gallery headings share the type relationship. Number labels, short horizontal accent lines, and thin neutral rules recur as lightweight orientation cues.
 
 ### Gallery lightbox
 

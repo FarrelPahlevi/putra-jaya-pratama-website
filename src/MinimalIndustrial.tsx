@@ -58,17 +58,14 @@ export const MinimalIndustrial: React.FC<Props> = ({ onOpenInquiry }) => {
             fetchPriority="high" />
           <div className="minimal-hero__shade" aria-hidden="true" />
           <div className="minimal-container minimal-hero__content">
-            <div className="minimal-kicker minimal-kicker--light">
-              <span className="minimal-kicker__line" /> PUTRA JAYA PRATAMA / KONSTRUKSI JALAN
-            </div>
             <h1 id="minimal-hero-title"><span className="motion-hero-line" data-hero-line>Pengaspalan dan</span><br /><em className="motion-hero-line" data-hero-line>konstruksi jalan</em></h1>
             <p data-hero-support>Kami melayani pengaspalan hotmix, perkerasan, dan pekerjaan pendukung jalan. Ceritakan kondisi lokasi dan rencana Anda.</p>
             <div className="minimal-hero__buttons" data-hero-support>
-              <a className="minimal-button minimal-button--primary" href="#layanan" onClick={(event) => goTo(event, '#layanan')}>
+              <button type="button" className="minimal-button minimal-button--primary"
+                onClick={() => onOpenInquiry()}>Isi kebutuhan proyek <ArrowRight size={17} aria-hidden="true" /></button>
+              <a className="minimal-button minimal-button--outline" href="#layanan" onClick={(event) => goTo(event, '#layanan')}>
                 Lihat layanan <ArrowUpRight size={17} aria-hidden="true" />
               </a>
-              <button type="button" className="minimal-button minimal-button--outline"
-                onClick={() => onOpenInquiry()}>Isi kebutuhan proyek <ArrowRight size={17} aria-hidden="true" /></button>
             </div>
           </div>
         </section>
