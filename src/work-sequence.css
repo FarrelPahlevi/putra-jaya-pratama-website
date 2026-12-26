@@ -1,0 +1,127 @@
+/* Work sequence: one pinned photo, five steps. Each new photo is laid over the last one. */
+.work-sequence {
+  --mi-accent-light: #e59456;
+  background: #141a1c;
+  color: #fff;
+  padding-block: clamp(72px, 7.5vw, 124px) clamp(56px, 6vw, 100px);
+}
+
+.work-sequence__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 88px);
+  align-items: end;
+  margin-bottom: clamp(36px, 4vw, 60px);
+}
+
+.work-sequence__intro h2 {
+  font-family: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
+  font-size: clamp(2.5rem, 5.2vw, 5rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -.025em;
+}
+
+.work-sequence__intro h2 em { color: var(--mi-accent-light); }
+.work-sequence__intro > p { max-width: 46ch; color: #d1d2cf; line-height: 1.7; }
+
+.work-sequence__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: clamp(32px, 4.5vw, 76px);
+}
+
+.work-sequence__stage {
+  position: sticky;
+  top: calc(var(--mi-header-height) + 24px);
+  align-self: start;
+  height: min(720px, calc(100vh - var(--mi-header-height) - 48px));
+  overflow: hidden;
+  background: #20282a;
+}
+
+.work-sequence__stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 850ms var(--mi-ease);
+}
+
+.work-sequence__stage img.is-laid,
+.work-sequence__stage img:first-child { clip-path: inset(0); }
+
+.work-sequence__steps { margin: 0; padding: 0; list-style: none; }
+
+.work-sequence__steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: min(460px, 54vh);
+  padding-left: clamp(28px, 2.6vw, 44px);
+}
+
+/* A road-marking dash per step, painted as the visitor scrolls through it. */
+.work-sequence__mark {
+  position: absolute;
+  inset: 13% auto 13% 0;
+  width: 8px;
+  overflow: hidden;
+  background: #ffffff24;
+}
+
+.work-sequence__mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--mi-accent-light);
+  transform: scaleY(var(--laid, 0));
+  transform-origin: top;
+}
+
+.work-sequence__steps h3 {
+  color: #929a98;
+  font-family: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
+  font-size: clamp(2rem, 3.1vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  transition: color 350ms;
+}
+
+.work-sequence__steps p {
+  max-width: 32ch;
+  margin-top: 12px;
+  color: #929a98;
+  font-size: 18px;
+  line-height: 1.6;
+  transition: color 350ms;
+}
+
+.work-sequence__steps .is-active h3 { color: #fff; }
+.work-sequence__steps .is-active p { color: #d1d2cf; }
+.work-sequence__steps noscript img { width: 100%; height: auto; margin-top: 20px; }
+
+/* Stacked: the photo stays under the header while the steps pass below it. */
+@media (max-width: 950px) {
+  .work-sequence__intro { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-bottom: 32px; }
+  .work-sequence__intro > p { max-width: 60ch; }
+  .work-sequence__body { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .work-sequence__stage {
+    z-index: 1;
+    top: var(--mi-header-height);
+    height: 46svh;
+    margin-inline: calc(-1 * var(--mi-gutter));
+  }
+  .work-sequence__steps li { min-height: 38svh; }
+  .work-sequence__steps li:last-child { min-height: 44svh; }
+}
+
+@media (max-width: 650px) {
+  .work-sequence__intro h2 { font-size: clamp(2.3rem, 9.4vw, 3.75rem); }
+  .work-sequence__steps h3 { font-size: 2rem; }
+  .work-sequence__steps p { margin-top: 8px; font-size: 17px; }
+}

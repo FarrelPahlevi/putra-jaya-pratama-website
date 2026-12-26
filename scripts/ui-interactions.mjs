@@ -94,7 +94,6 @@ try {
     await check('all home consultation triggers open and cancel the form', async () => {
       for (const trigger of [
         page.locator('.minimal-hero__buttons button'),
-        page.locator('.minimal-text-button'),
         page.locator('#kontak button'),
         page.locator('footer button[aria-haspopup="dialog"]').first(),
       ]) {

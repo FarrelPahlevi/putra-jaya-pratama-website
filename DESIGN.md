@@ -92,7 +92,7 @@ The palette combines warm, material-like neutrals with a family of pumpkin and b
 
 - **Warm Paper** (`mi-paper`): the main page surface, including the open service grid and gallery.
 - **Near-black Ink** (`mi-ink`): default page text; **Muted Stone** (`muted-text`) supports section descriptions.
-- **Industrial Charcoal** (`dark-panel`): the story panel. The footer, gallery callout, and lightbox use nearby dark surface shades.
+- **Industrial Charcoal** (`dark-panel`): the work sequence section. The footer, gallery callout, and lightbox use nearby dark surface shades.
 - **Dark Action** (`dark-action`, `dark-action-hover`): the solid action on the orange contact section.
 - **White** (`white`): reversed text, outlines, and input surfaces.
 - **Stone Divider** (`gallery-divider`): gallery section rules. **Filter Paper** (`filter-surface`) and **Filter Ink** (`filter-text`) define unselected filters.
@@ -128,7 +128,7 @@ Hero copy is constrained to 670px; centered section descriptions to 580px. Forms
 
 ## Layout
 
-The main container is centered, with a maximum width of 1270px. Shared `--mi-gutter: clamp(20px,5.1vw,80px)` controls symmetric side insets; up to 360px it becomes 16px. Stacked story copy uses the same gutter. Regular sections use `clamp(72px,8vw,120px)` vertical padding and 72px up to 650px. The homepage hero has `min-height:100svh` and grows when its content needs more height. Spacing tokens name component measurements rather than forcing every section to a fixed screen height.
+The main container is centered, with a maximum width of 1270px. Shared `--mi-gutter: clamp(20px,5.1vw,80px)` controls symmetric side insets; up to 360px it becomes 16px. Regular sections use `clamp(72px,8vw,120px)` vertical padding and 72px up to 650px. The homepage hero has `min-height:100svh` and grows when its content needs more height. Spacing tokens name component measurements rather than forcing every section to a fixed screen height.
 
 | Surface/pattern | Desktop | Responsive behavior |
 | --- | --- | --- |
@@ -136,7 +136,7 @@ The main container is centered, with a maximum width of 1270px. Shared `--mi-gut
 | Service grid | Three columns, 1160px maximum width | Two columns up to 1099px; one column up to 519px; illustrations cap at 340px, then 304px |
 | Story panel | Equal photo/copy columns | Stacks up to 950px; copy and photo padding/heights adapt again up to 650px |
 | Process | Four columns with dividing rules | Two columns up to 950px; one column up to 650px |
-| Gallery grid | Three columns, 260px automatic rows, 13px gap; featured images span two columns | Two columns/265px rows up to 900px; one column with automatic rows, 4:3 frames and 12px gaps up to 620px |
+| Gallery grid | Three columns of 4:3 cells, 13px gap; tall photographs span two rows | Two columns up to 900px; 8px gaps up to 620px |
 | Gallery filters | Wrapping group with result count beside it | Stack with the count up to 620px; filters reflow without horizontal scrolling |
 | Footer | Three columns with a wider identity block | Two link columns up to 650px; identity spans both |
 
@@ -160,7 +160,7 @@ Page content is predominantly flat. Photographic overlays and alternating paper/
 
 Page photographs and service layouts have square edges. Main page actions have lightly softened corners (4px). Gallery filters use capsule corners (99px). The consultation dialog keeps its existing larger corners (28px), fields (14px), and fully rounded action buttons. The square brand mark contains a condensed P and a pumpkin dot; the stacked wordmark remains part of that lockup.
 
-Thin rules distinguish process steps, gallery controls, story facts, and footer metadata. The service grid has no enclosing card border or raised panel. These contextual differences are part of the implemented system.
+Thin rules distinguish gallery controls, homepage questions, and footer metadata. The service grid has no enclosing card border or raised panel. These contextual differences are part of the implemented system.
 
 ## Components
 
@@ -226,3 +226,9 @@ The main easing is `cubic-bezier(.22,1,.36,1)`. Each hero enters once through a 
 - **Don't** apply consultation-dialog rounding to page photographs or main page actions.
 - **Don't** treat generated sidecar tonal ramps as additional implemented palette tokens.
 - **Don't** use this visual record as evidence that current interactions or accessibility have passed a fresh browser audit.
+
+### Homepage work sequence, gallery and questions
+
+The work sequence (`#tentang`) pins one photograph while five steps scroll past it. Each new photo is laid over the previous one from the bottom, and an 8px road-marking dash fills with the light accent as its step passes. Up to 950px the photo pins under the header and the steps pass below it. Without JavaScript every step shows its own photo.
+
+The homepage gallery (`#proyek`) uses one wide, one tall and one small photograph with the heading beneath the wide one. Up to 760px the words come first. The questions section (`#kontak`) pairs the consultation action with four native disclosure items on Warm Paper.

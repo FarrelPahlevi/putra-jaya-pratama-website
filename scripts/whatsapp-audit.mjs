@@ -176,7 +176,7 @@ try {
           }
         })
         await check(label+': every generic home consultation trigger uses the shared dialog',async()=>{
-          for(const selector of ['.minimal-hero__buttons button','.minimal-story__copy button','#kontak button','.minimal-footer__links button']){
+          for(const selector of ['.minimal-hero__buttons button','#kontak button','.minimal-footer__links button']){
             await page.locator(selector).click()
             assert(await dialog.isVisible())
             await page.keyboard.press('Escape')

@@ -1,26 +1,29 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowUpRight, ChevronLeft, ChevronRight, Images, X } from 'lucide-react'
 import { SERVICES_LIST } from './data/mockData'
-import { PROJECT_PHOTOS, projectPhotoSrcSet } from './data/projectGallery'
+import { projectPhotoSrcSet } from './data/projectGallery'
+import { GALLERY_PHOTOS, isTall } from './data/galleryOrder'
 import { SiteHeader } from './SiteHeader'
 import { SiteFooter } from './SiteFooter'
 import { usePhotoLightbox } from './components/usePhotoLightbox'
 import { useSiteMotion } from './motion/useSiteMotion'
+
+const PAGE_SIZE = 24
 
 type Props = { onOpenInquiry: (serviceName?: string) => void }
 
 export const GalleryPage: React.FC<Props> = ({ onOpenInquiry }) => {
   const motionRoot = useSiteMotion()
   const [selected, setSelected] = useState('semua')
-  const [visibleCount, setVisibleCount] = useState(24)
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
   const touchStart = useRef<{ x: number; y: number } | null>(null)
 
   const categories = useMemo(
-    () => SERVICES_LIST.filter(service => PROJECT_PHOTOS.some(photo => photo.serviceId === service.id)),
+    () => SERVICES_LIST.filter(service => GALLERY_PHOTOS.some(photo => photo.serviceId === service.id)),
     [],
   )
   const filtered = useMemo(
-    () => selected === 'semua' ? PROJECT_PHOTOS : PROJECT_PHOTOS.filter(photo => photo.serviceId === selected),
+    () => selected === 'semua' ? GALLERY_PHOTOS : GALLERY_PHOTOS.filter(photo => photo.serviceId === selected),
     [selected],
   )
   const visiblePhotos = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount])
@@ -49,13 +52,13 @@ export const GalleryPage: React.FC<Props> = ({ onOpenInquiry }) => {
             <div className="project-filter-area">
               <div className="project-filter-scroll" role="group" aria-label="Filter berdasarkan layanan">
                 <button type="button" className="project-filter" aria-pressed={selected === 'semua'}
-                  onClick={() => { setSelected('semua'); setVisibleCount(24); closePhoto() }}>
+                  onClick={() => { setSelected('semua'); setVisibleCount(PAGE_SIZE); closePhoto() }}>
                   Semua foto
                 </button>
                 {categories.map(service => (
                   <button type="button" key={service.id} className="project-filter"
                     aria-pressed={selected === service.id}
-                    onClick={() => { setSelected(service.id); setVisibleCount(24); closePhoto() }}>
+                    onClick={() => { setSelected(service.id); setVisibleCount(PAGE_SIZE); closePhoto() }}>
                     {service.title}
                   </button>
                 ))}
@@ -77,15 +80,15 @@ export const GalleryPage: React.FC<Props> = ({ onOpenInquiry }) => {
                   <div className="project-photo-grid" key={selected + service.id}>
                     {photos.map((photo, index) => {
                       const absoluteIndex = filtered.findIndex(item => item.id === photo.id)
-                      const wide = index === 0 || index === 3
+                      const tall = isTall(photo)
                       return (
-                        <article className={'project-photo' + (index === 0 ? ' project-photo--feature' : '') + (index === 3 ? ' project-photo--last' : '')}
+                        <article className={'project-photo' + (tall ? ' project-photo--tall' : '')}
                           key={photo.id} data-motion="photo" data-motion-order={Math.min(index, 5)}>
                           <a href={photo.image} className="project-photo__button"
                             onClick={event => openPhoto(absoluteIndex, event)}
                             aria-label={'Perbesar foto ' + photo.title}>
                             <img src={photo.image} srcSet={projectPhotoSrcSet(photo)}
-                              sizes={'(max-width:360px) calc(100vw - 32px), (max-width:620px) 90vw, (max-width:900px) ' + (wide ? '90vw' : '44vw') + ', (max-width:1440px) ' + (wide ? '60vw, 842px' : '30vw, 415px')}
+                              sizes={tall ? '(max-width:900px) 46vw, (max-width:1440px) 30vw, 415px' : '(max-width:900px) 60vw, (max-width:1440px) 40vw, 555px'}
                               alt={photo.alt} loading={absoluteIndex === 0 ? 'eager' : 'lazy'}
                               fetchPriority={absoluteIndex === 0 ? 'high' : undefined}
                               decoding="async" width={photo.width} height={photo.height} />
@@ -102,8 +105,8 @@ export const GalleryPage: React.FC<Props> = ({ onOpenInquiry }) => {
             {visibleCount < filtered.length && (
               <div className="project-gallery-more">
                 <span>Menampilkan {visiblePhotos.length} dari {filtered.length} foto</span>
-                <button type="button" onClick={() => setVisibleCount(count => Math.min(count + 24, filtered.length))}>
-                  Muat 24 foto berikutnya <ArrowUpRight size={18} aria-hidden="true" />
+                <button type="button" onClick={() => setVisibleCount(count => Math.min(count + PAGE_SIZE, filtered.length))}>
+                  Muat {Math.min(PAGE_SIZE, filtered.length - visibleCount)} foto berikutnya <ArrowUpRight size={18} aria-hidden="true" />
                 </button>
               </div>
             )}

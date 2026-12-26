@@ -1,17 +1,26 @@
 import React, { useEffect } from 'react'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react'
 import { SERVICES_LIST } from './data/mockData'
 import { SiteHeader } from './SiteHeader'
 import { SiteFooter } from './SiteFooter'
+import { WorkSequence } from './components/WorkSequence'
 import { EditorialGallery } from './components/EditorialGallery'
 import { SERVICE_ILLUSTRATIONS } from './data/serviceIllustrations'
 import { useSiteMotion } from './motion/useSiteMotion'
 import { CONTACT, getWhatsAppUrl } from './config/contact'
+import './work-sequence.css'
 import './home-final-sections.css'
 
 type Props = {
   onOpenInquiry: (serviceName?: string) => void
 }
+
+const QUESTIONS = [
+  { question: 'Apa yang perlu saya siapkan?', answer: 'Cukup tiga hal: pekerjaan yang dibutuhkan, lokasinya, dan perkiraan luas jika sudah ada.' },
+  { question: 'Ukurannya belum tahu. Bisa tetap bertanya?', answer: 'Bisa. Sampaikan yang Anda ketahui dulu. Sisanya kita bahas bersama.' },
+  { question: 'Apa yang memengaruhi penawaran?', answer: 'Untuk pengaspalan hotmix: kondisi dasar, ketebalan rencana, luas area, dan penggunaan jalan. Semuanya perlu dilihat sebelum penawaran dibuat.' },
+  { question: 'Setelah pekerjaan selesai, apa lagi?', answer: 'Kami memeriksa hasilnya bersama Anda, mengacu pada target dan persyaratan yang sudah disepakati.' },
+]
 
 export const MinimalIndustrial: React.FC<Props> = ({ onOpenInquiry }) => {
   const motionRoot = useSiteMotion()
@@ -101,53 +110,30 @@ export const MinimalIndustrial: React.FC<Props> = ({ onOpenInquiry }) => {
           </div>
         </section>
 
-        <section id="tentang" tabIndex={-1} className="minimal-story" aria-labelledby="minimal-story-title">
-          <div className="minimal-story__image">
-            <img src="/assets/pjp-preview/road-roller-preview.webp" loading="lazy"
-              srcSet="/assets/pjp-preview/road-roller-preview-400.webp 400w, /assets/pjp-preview/road-roller-preview-700.webp 700w, /assets/pjp-preview/road-roller-preview.webp 1200w"
-              sizes="(max-width:950px) 100vw, 50vw"
-              alt="Pemadatan jalan menggunakan road roller." width={1200} height={900} />
-          </div>
-          <div className="minimal-story__copy">
-            <div className="minimal-story__copy-inner">
-              <span className="minimal-kicker minimal-kicker--light">02 / TENTANG KAMI</span>
-              <h2 id="minimal-story-title" data-motion="title">Kami mulai dari <em>kondisi lapangan.</em></h2>
-              <p data-motion="copy">Kami mulai dengan memahami kondisi jalan dan lahan, beban kendaraan, serta aliran air. Setelah itu, kami bahas cara pengerjaan yang sesuai dengan kebutuhan Anda.</p>
-              <div className="minimal-story__facts" data-motion="copy">
-                <div><span>01</span><strong>Mengenali kondisi lokasi</strong></div>
-                <div><span>02</span><strong>Membahas cara pengerjaan</strong></div>
-                <div><span>03</span><strong>Menjaga komunikasi selama pekerjaan</strong></div>
-              </div>
-              <button type="button" onClick={() => onOpenInquiry()} className="minimal-text-button minimal-text-button--light">
-                Isi kebutuhan proyek <ArrowUpRight size={19} aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-        </section>
+        <WorkSequence />
 
         <EditorialGallery />
 
-        <section id="kontak" tabIndex={-1} className="home-consultation" aria-labelledby="home-consultation-title">
-          <div className="minimal-container minimal-container--wide home-consultation__grid">
-            <div className="home-consultation__main" data-avoid-floating-contact>
-              <h2 id="home-consultation-title">Mulai dari<br /><em>kondisi lokasi.</em></h2>
+        <section id="kontak" tabIndex={-1} className="home-start" aria-labelledby="home-start-title">
+          <div className="minimal-container minimal-container--wide home-start__grid">
+            <div className="home-start__main">
+              <h2 id="home-start-title">Sebelum <em>mulai.</em></h2>
               <p>Ceritakan pekerjaan yang Anda butuhkan. Kita bahas kondisi lapangan dan rencana pengerjaannya bersama.</p>
-              <button className="home-consultation__action" type="button" onClick={() => onOpenInquiry()} aria-haspopup="dialog">
-                Ceritakan kebutuhan proyek <ArrowUpRight size={23} aria-hidden="true" />
+              <button className="minimal-button minimal-button--primary home-start__action" type="button" onClick={() => onOpenInquiry()} aria-haspopup="dialog">
+                Ceritakan kebutuhan proyek <ArrowUpRight size={19} aria-hidden="true" />
               </button>
             </div>
-            <div className="home-consultation__preparation" data-avoid-floating-contact>
-              <h3>Untuk memulai percakapan</h3>
-              <dl>
-                <div><dt>Pekerjaan</dt><dd>Apa yang ingin dikerjakan?</dd></div>
-                <div><dt>Lokasi</dt><dd>Di mana rencananya?</dd></div>
-                <div><dt>Ukuran</dt><dd>Perkiraan luas, jika sudah ada.</dd></div>
-              </dl>
-              <p>Belum lengkap? Sampaikan yang Anda ketahui dulu.</p>
+            <div className="home-start__questions">
+              {QUESTIONS.map(({ question, answer }, index) => (
+                <details key={question} open={index === 0}>
+                  <summary>{question}<ChevronDown size={22} aria-hidden="true" /></summary>
+                  <p>{answer}</p>
+                </details>
+              ))}
             </div>
           </div>
           <noscript>
-            <p className="minimal-container minimal-container--wide home-consultation__fallback">
+            <p className="minimal-container minimal-container--wide home-start__fallback">
               Anda dapat langsung menghubungi <a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer">WhatsApp PJP: {CONTACT.whatsappDisplay}</a>.
             </p>
           </noscript>
