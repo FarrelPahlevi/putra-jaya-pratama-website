@@ -6,9 +6,11 @@ import './site-footer.css'
 
 type Props = {
   galleryPage?: boolean
+  subPage?: boolean
 }
 
-export const SiteFooter: React.FC<Props> = ({ galleryPage = false }) => {
+export const SiteFooter: React.FC<Props> = ({ galleryPage = false, subPage = false }) => {
+  const awayFromHome = galleryPage || subPage
   const footerRef = useRef<HTMLElement>(null)
   useEffect(() => {
     const footer = footerRef.current
@@ -20,10 +22,10 @@ export const SiteFooter: React.FC<Props> = ({ galleryPage = false }) => {
     return () => observer.disconnect()
   }, [])
 
-  const hrefFor = (href: string) => galleryPage && href.startsWith('#') ? '/' + href : href
+  const hrefFor = (href: string) => awayFromHome && href.startsWith('#') ? '/' + href : href
   const scrollBehavior = (): ScrollBehavior => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
   const navigateSection = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (galleryPage || !href.startsWith('#') || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    if (awayFromHome || !href.startsWith('#') || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     const section = document.getElementById(href.slice(1))
     if (!section) return
     event.preventDefault()
@@ -35,7 +37,7 @@ export const SiteFooter: React.FC<Props> = ({ galleryPage = false }) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
     window.scrollTo({ top: 0, behavior: scrollBehavior() })
-    document.getElementById(galleryPage ? 'main' : 'beranda')?.focus({ preventScroll: true })
+    document.getElementById(awayFromHome ? 'main' : 'beranda')?.focus({ preventScroll: true })
     window.history.replaceState(null, '', window.location.pathname + window.location.search)
   }
 
@@ -78,7 +80,7 @@ export const SiteFooter: React.FC<Props> = ({ galleryPage = false }) => {
             ))}
           </nav>
           <span>© {new Date().getFullYear()} Putra Jaya Pratama</span>
-          <a className="pjp-site-footer__top" href={galleryPage ? '#main' : '#beranda'} onClick={backToTop}
+          <a className="pjp-site-footer__top" href={awayFromHome ? '#main' : '#beranda'} onClick={backToTop}
             aria-label="Kembali ke atas halaman">
             Ke atas <ArrowUp size={17} aria-hidden="true" />
           </a>

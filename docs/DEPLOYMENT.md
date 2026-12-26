@@ -35,6 +35,15 @@ Periksa kedua URL publik:
 
 Untuk rollback, deploy ulang build dari commit Git yang sebelumnya stabil.
 
+## Domain dan mesin pencari
+
+Alamat website dan izin tampil di mesin pencari diatur di `src/config/site.ts`:
+
+- `url`: ganti ke domain sendiri setelah domain aktif di Cloudflare Pages.
+- `indexable`: ubah ke `true` hanya setelah pemilik setuju website dibuka ke Google.
+
+`npm.cmd run build` memakai nilai itu untuk canonical, Open Graph, data terstruktur, meta `robots`, `robots.txt`, dan `sitemap.xml`. Judul dan deskripsi tiap halaman juga ada di file yang sama. Halaman 404 selalu `noindex`.
+
 ## Catatan keamanan dan branding
 
 - Jangan commit kredensial, token, atau file konfigurasi privat.

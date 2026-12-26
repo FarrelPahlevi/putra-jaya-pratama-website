@@ -5,9 +5,12 @@ import { NAV_LINKS } from './data/mockData'
 type Props = {
   onOpenInquiry: (serviceName?: string) => void
   galleryPage?: boolean
+  /** Halaman lain di luar Beranda dan galeri, misalnya 404. */
+  subPage?: boolean
 }
 
-export const SiteHeader: React.FC<Props> = ({ onOpenInquiry, galleryPage = false }) => {
+export const SiteHeader: React.FC<Props> = ({ onOpenInquiry, galleryPage = false, subPage = false }) => {
+  const awayFromHome = galleryPage || subPage
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [current, setCurrent] = useState('beranda')
@@ -60,7 +63,7 @@ export const SiteHeader: React.FC<Props> = ({ onOpenInquiry, galleryPage = false
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 48)
-      if (galleryPage) { setCurrent('galeri-proyek'); return }
+      if (awayFromHome) return
       const y = window.scrollY + 160
       for (const id of ['kontak', 'proyek', 'tentang', 'layanan', 'beranda']) {
         const section = document.getElementById(id)
@@ -72,12 +75,12 @@ export const SiteHeader: React.FC<Props> = ({ onOpenInquiry, galleryPage = false
     return () => {
       window.removeEventListener('scroll', onScroll)
     }
-  }, [galleryPage])
+  }, [awayFromHome])
 
-  const hrefFor = (href: string) => galleryPage && href.startsWith('#') ? '/' + href : href
+  const hrefFor = (href: string) => awayFromHome && href.startsWith('#') ? '/' + href : href
   const handleLink = (event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     setMenuOpen(false)
-    if (galleryPage || !href.startsWith('#')) return
+    if (awayFromHome || !href.startsWith('#')) return
     const target = document.getElementById(href.slice(1))
     if (!target) return
     event.preventDefault()
@@ -91,12 +94,12 @@ export const SiteHeader: React.FC<Props> = ({ onOpenInquiry, galleryPage = false
 
   const currentFor = (href: string) => href === '/galeri-proyek'
     ? (galleryPage ? 'page' as const : undefined)
-    : (!galleryPage && current === href.slice(1) ? 'location' as const : undefined)
+    : (!awayFromHome && current === href.slice(1) ? 'location' as const : undefined)
 
   return (
-    <header ref={headerRef} className={'minimal-header' + (galleryPage ? ' minimal-header--solid' : '') + (scrolled ? ' minimal-header--scrolled' : '') + (menuOpen ? ' minimal-header--menu-open' : '')}>
+    <header ref={headerRef} className={'minimal-header' + (awayFromHome ? ' minimal-header--solid' : '') + (scrolled ? ' minimal-header--scrolled' : '') + (menuOpen ? ' minimal-header--menu-open' : '')}>
       <div className="minimal-container minimal-header__inner">
-        <a href={galleryPage ? '/#beranda' : '#beranda'} className="minimal-brand minimal-brand--lockup"
+        <a href={hrefFor('#beranda')} className="minimal-brand minimal-brand--lockup"
           onClick={event => handleLink(event, '#beranda')}
           aria-label="Putra Jaya Pratama, kembali ke beranda">
           <img className="minimal-brand__mark" src="/assets/brand/pjp-mark-light.png" alt="" width={328} height={152} />

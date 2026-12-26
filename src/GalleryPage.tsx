@@ -3,6 +3,7 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, Images, X } from 'lucide-react
 import { SERVICES_LIST } from './data/mockData'
 import { projectPhotoSrcSet } from './data/projectGallery'
 import { GALLERY_PHOTOS, isTall } from './data/galleryOrder'
+import { PAGES } from './config/site'
 import { SiteHeader } from './SiteHeader'
 import { SiteFooter } from './SiteFooter'
 import { usePhotoLightbox } from './components/usePhotoLightbox'
@@ -32,9 +33,9 @@ export const GalleryPage: React.FC<Props> = ({ onOpenInquiry }) => {
   const activePhoto = activeIndex === null ? undefined : filtered[activeIndex]
 
   useEffect(() => {
-    document.title = 'Galeri Proyek | Putra Jaya Pratama'
+    document.title = PAGES.gallery.title
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')
-    if (description) description.content = 'Foto pengaspalan dan pekerjaan jalan Putra Jaya Pratama. Pilih jenis pekerjaan untuk melihat dokumentasi yang tersedia.'
+    if (description) description.content = PAGES.gallery.description
   }, [])
 
   return (
