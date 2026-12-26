@@ -44,8 +44,9 @@ export const SiteFooter: React.FC<Props> = ({ galleryPage = false }) => {
       <div className="minimal-container minimal-container--wide">
         <div className="pjp-site-footer__information">
           <div className="pjp-site-footer__identity">
-            <a className="minimal-brand minimal-brand--text-only pjp-site-footer__logo" href={hrefFor('#beranda')}
+            <a className="minimal-brand minimal-brand--lockup pjp-site-footer__logo" href={hrefFor('#beranda')}
               aria-label="Putra Jaya Pratama, beranda" onClick={event => navigateSection(event, '#beranda')}>
+              <img className="minimal-brand__mark" src="/assets/brand/pjp-mark-light.png" alt="" width={328} height={152} />
               <span className="minimal-brand__name" aria-hidden="true">PUTRA JAYA<strong>PRATAMA</strong></span>
             </a>
             <p>Kami melayani pengaspalan, perkerasan, dan pekerjaan konstruksi jalan.</p>

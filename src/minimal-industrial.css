@@ -59,9 +59,11 @@
 .minimal-brand__symbol span {color:#bd5e18;}
 .minimal-brand__name {display:block;font-family:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;font-size:12px;line-height:1.1;font-weight:700;letter-spacing:.02em;}
 .minimal-brand__name strong {display:block;font-weight:800;font-size:16px;line-height:1.08;}
-/* Shared two-line text-only wordmark for header and footer. */
-.minimal-brand--text-only .minimal-brand__name {font-size:14px;font-weight:800;line-height:1.08;letter-spacing:.012em;}
-.minimal-brand--text-only .minimal-brand__name strong {font-size:20px;line-height:1.04;letter-spacing:0;}
+/* PJP mark beside the two-line name, shared by header and footer. The mark is the light version, for dark surfaces only. */
+.minimal-brand--lockup {gap:13px;}
+.minimal-brand__mark {display:block;width:auto;height:38px;flex:none;}
+.minimal-brand--lockup .minimal-brand__name {font-size:14px;font-weight:800;line-height:1.08;letter-spacing:.012em;}
+.minimal-brand--lockup .minimal-brand__name strong {font-size:20px;line-height:1.04;letter-spacing:0;}
 .minimal-nav {display:flex;align-items:center;gap:clamp(22px,2.7vw,40px);height:100%;margin-left:auto;}
 .minimal-nav a {display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:100%;font-weight:600;font-size:14px;letter-spacing:.01em;color:#e6e4e1;position:relative;transition:color .18s;white-space:nowrap;}
 .minimal-nav a:hover,.minimal-nav a[aria-current="location"] {color:#fff;}
@@ -174,10 +176,12 @@
 @media(max-width:650px) {
  :root {--mi-header-height:72px;}
  .minimal-brand__symbol {width:37px;height:37px;font-size:22px;}
+ .minimal-brand--lockup {gap:11px;}
+ .minimal-brand__mark {height:32px;}
  .minimal-brand__name {font-size:11px;}
  .minimal-brand__name strong {font-size:15px;}
- .minimal-brand--text-only .minimal-brand__name {font-size:12px;}
- .minimal-brand--text-only .minimal-brand__name strong {font-size:17px;}
+ .minimal-brand--lockup .minimal-brand__name {font-size:12px;}
+ .minimal-brand--lockup .minimal-brand__name strong {font-size:17px;}
  .minimal-mobile-toggle {width:44px;height:44px;}
  .minimal-hero {padding-top:calc(var(--mi-header-height) + 48px);padding-bottom:48px;}
  .minimal-hero__image {object-position:60% center;}

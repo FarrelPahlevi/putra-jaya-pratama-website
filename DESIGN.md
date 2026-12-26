@@ -158,7 +158,7 @@ Page content is predominantly flat. Photographic overlays and alternating paper/
 
 ## Shapes
 
-Page photographs and service layouts have square edges. Main page actions have lightly softened corners (4px). Gallery filters use capsule corners (99px). The consultation dialog keeps its existing larger corners (28px), fields (14px), and fully rounded action buttons. The square brand mark contains a condensed P and a pumpkin dot; the stacked wordmark remains part of that lockup.
+Page photographs and service layouts have square edges. Main page actions have lightly softened corners (4px). Gallery filters use capsule corners (99px). The consultation dialog keeps its existing larger corners (28px), fields (14px), and fully rounded action buttons. The brand lockup places the PJP mark beside the stacked name in the header and footer. On dark surfaces use the light mark (`public/assets/brand/pjp-mark-light.png`): white letters with the original yellow. The favicon still shows a condensed P with a pumpkin dot.
 
 Thin rules distinguish gallery controls, homepage questions, and footer metadata. The service grid has no enclosing card border or raised panel. These contextual differences are part of the implemented system.
 
